@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Supa Inspector</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><img src="icons/32.png" width="16" height="16" alt=""><strong>Supa Inspector</strong></header>
+  <dl>
+    <dt>Status</dt><dd><span id="dot" class="dot"></span><span id="status">…</span></dd>
+    <dt>Target</dt><dd id="target" class="mono">…</dd>
+    <dt>Capture</dt><dd><button id="capture" class="toggle" role="switch" aria-checked="false">OFF</button></dd>
+  </dl>
+  <p id="hint" class="hint"></p>
+  <p id="error" class="error" hidden></p>
+  <div class="actions">
+    <button id="open" class="primary">Open Dashboard</button>
+    <button id="connect" hidden>Connect this dashboard</button>
+  </div>
+  <details>
+    <summary>Also forward captures</summary>
+    <label>Destination
+      <select id="fwd-mode"><option value="none">Nowhere (dashboard only)</option><option value="local">Local bridge</option><option value="cloud">Cloud</option></select>
+    </label>
+    <label id="fwd-url-l">Endpoint <input id="fwd-url" class="mono" placeholder="http://127.0.0.1:8787/capture"></label>
+    <label id="fwd-token-l">Token <input id="fwd-token" class="mono" autocomplete="off" placeholder="Bridge token, or paste a cloud bookmarklet"></label>
+    <button id="fwd-save">Save</button>
+    <p id="fwd-status" class="hint"></p>
+  </details>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "supa-inspector",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/build-agent.mjs",
+    "predev": "npm run gen",
+    "dev": "next dev",
+    "prelocal": "npm run gen",
+    "local": "node scripts/local.mjs",
+    "prebuild": "npm run gen",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "npm run gen && tsc --noEmit",
+    "test": "npm run gen && node --test tests/*.test.mjs",
+    "bridge": "node local-bridge/server.mjs",
+    "package:extension": "npm run gen && node scripts/package-extension.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.1",
+    "next": "^16.3.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
